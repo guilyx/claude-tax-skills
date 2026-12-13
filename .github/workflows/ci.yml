@@ -31,7 +31,9 @@ jobs:
         run: ruff format --check .
 
   test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) has no Python 3.9 build for setup-python,
+    # and the engine still promises 3.9+ (README, requires-python).
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
